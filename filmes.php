@@ -65,7 +65,7 @@ $stm->execute();
         $stm_amigo = $conexao->prepare("SELECT * FROM amigos WHERE id_usuario = $id_logado AND id_amigo = $id_dono");
         $stm_amigo->execute();
 
-        if ($stm_amigo->fetch(PDO::FETCH_ASSOC)) {
+        if ($id_logado == $id_dono || $stm_amigo->fetch(PDO::FETCH_ASSOC)) {
             echo "<form action='comentar.php' method='POST'>
                     <input type='hidden' name='id_filme' value='$id_filme'>
                     <input type='text' name='comentario'>
